@@ -49,3 +49,68 @@ Se utiliza H2 en memoria. Puedes acceder a la consola en `http://localhost:8080/
 - JDBC URL: `jdbc:h2:mem:testdb`
 - User: `sa`
 - Password: (vacío)
+
+## Guía de Pruebas Endpoints del sistema
+
+## Configuración Inicial
+
+- **URL Base**: `http://localhost:8080`
+- **Headers Obligatorios**:
+  - `Content-Type: application/json`
+  - `x-api-key: 123456`
+
+---
+
+## 1. Crear una Póliza (POST)
+
+**URL**: `{{url}}/polizas`  
+**Body**:
+```json
+{
+    "numeroPoliza": "POL-2026-001",
+    "tipo": "COLECTIVA",
+    "vigenciaMeses": 12,
+    "canonMensual": 500000,
+    "primaTotal": 6000000
+}
+```
+
+## 2. Agregar Riesgo a una Póliza (POST)
+
+Agrega un riesgo asociado a la póliza creada anteriormente (supongamos ID `1`).
+
+**URL**: `{{url}}/polizas/1/riesgos`  
+**Body**:
+```json
+{
+    "descripcion": "Riesgo de Incendio Vivienda",
+    "canonMensual": 100000,
+    "primaTotal": 1200000
+}
+```
+
+## 3. Listar Todas las Pólizas (GET)
+
+**URL**: `{{url}}/polizas`
+
+## 4. Filtrar Pólizas por Tipo y Estado (GET)
+
+**URL**: `{{url}}/polizas?tipo=COLECTIVA&estado=VIGENTE`
+
+## 5. Renovar una Póliza (POST)
+
+Aplica un incremento por IPC (ejemplo: 5.5%).
+
+**URL**: `{{url}}/polizas/1/renovar?ipc=5.5`
+
+## 6. Cancelar una Póliza (POST)
+
+Esto cancelará la póliza y todos sus riesgos asociados.
+
+**URL**: `{{url}}/polizas/1/cancelar`
+
+## 7. Cancelar un Riesgo Individual (POST)
+
+**URL**: `{{url}}/riesgos/1/cancelar`
+
+---

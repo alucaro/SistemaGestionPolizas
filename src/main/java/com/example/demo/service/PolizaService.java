@@ -17,6 +17,11 @@ public class PolizaService {
     private final PolizaRepository polizaRepository;
     private final RiesgoRepository riesgoRepository;
 
+    public Poliza crearPoliza(Poliza poliza) {
+        poliza.setEstado(EstadoPoliza.VIGENTE);
+        return polizaRepository.save(poliza);
+    }
+
     public List<Poliza> listarPolizas(TipoPoliza tipo, EstadoPoliza estado) {
         if (tipo != null && estado != null) {
             return polizaRepository.findByTipoAndEstado(tipo, estado);

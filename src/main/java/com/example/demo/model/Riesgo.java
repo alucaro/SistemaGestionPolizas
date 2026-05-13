@@ -1,5 +1,6 @@
 package com.example.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,6 +21,7 @@ public class Riesgo {
     @Enumerated(EnumType.STRING)
     private EstadoRiesgo estado;
     
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "poliza_id")
     private Poliza poliza;

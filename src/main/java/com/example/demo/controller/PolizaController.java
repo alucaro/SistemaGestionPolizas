@@ -18,6 +18,11 @@ public class PolizaController {
 
     private final PolizaService polizaService;
 
+    @PostMapping
+    public Poliza crear(@RequestBody Poliza poliza) {
+        return polizaService.crearPoliza(poliza);
+    }
+
     @GetMapping
     public List<Poliza> listar(@RequestParam(required = false) TipoPoliza tipo,
                                @RequestParam(required = false) EstadoPoliza estado) {
